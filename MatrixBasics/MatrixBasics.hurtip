@@ -1,4 +1,4 @@
-load "Arrays.hurtip" as Array
+load "../ArrayBasics/ArrayBasics.hurtip" as Array
 load "Utils.hurtip" as Util
 
 function explodir() {
