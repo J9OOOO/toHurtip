@@ -1,5 +1,5 @@
 load "../ArrayBasics/ArrayBasics.hurtip" as Array
-load "Utils.hurtip" as Util
+load "../MathUtils/MathUtils.hurtip" as Util
 
 function explodir() {
     return 1 / 0
