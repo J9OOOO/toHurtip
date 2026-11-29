@@ -1,4 +1,4 @@
-load "toHurtip/ObjectsBasics/ObjectBasics.hurtip" as obj
+load "ObjectBasics.hurtip" as obj
 
 create ZERO = obj.objectCreate(["real", "imag"], [0, 0])
 
