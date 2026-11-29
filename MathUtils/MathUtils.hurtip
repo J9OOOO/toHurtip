@@ -1,10 +1,7 @@
 import "math"
+load "Exception.hurtip" as Exp
 
 //Biblioteca útil de matemática
-
-function explodir() {
-	return 1 / 0
-}
 
 function p10(a) {
 	return math.pow(a, 10)
@@ -20,12 +17,10 @@ function p3(a) {
 
 function factorial(n) {
 	if (n < 0) {
-		view("n! para n < 0 não é válido")
-		explodir()
+        Exp.excecaoSimples("n! para n < 0 não é válido", "Erro na função 'fatorial' de Utils.hurtip: ")
 	}
 	if (not isInteger(n)) {
-		view("n! para n não inteiro não é válido")
-		explodir()
+        Exp.excecaoSimples("n! para n não inteiro não é válido", "Erro na função 'fatorial' de Utils.hurtip: ")
 	}
 
     create result = 1
@@ -40,10 +35,16 @@ function factorial(n) {
 }
 
 function isZero(a, eps) {
+    if(eps < 0) {
+        Exp.excecaoSimples("É esperado que o episilon seja maior ou igual a zero", "Erro na função 'isZero' de Utils.hurtip: ")
+    }
     return math.abs(a) <= eps
 }
 
 function isEqual(a, b, eps) {
+    if(eps < 0) {
+        Exp.excecaoSimples("É esperado que o episilon seja maior ou igual a zero", "Erro na função 'isEqual' de Utils.hurtip: ")
+    }
     return math.abs(a - b) <= eps
 }
 
@@ -84,22 +85,37 @@ function distance3D(x1, y1, z1, x2, y2, z2) {
 }
 
 function circleArea(r) {
+    if(r < 0) {
+        Exp.excecaoSimples("É esperado que o raio seja maior ou igual a zero", "Erro na função 'circleArea' de Utils.hurtip: ")
+    }
     return math.PI() * r * r
 }
 
 function circlePerimeter(r) {
+    if(r < 0) {
+        Exp.excecaoSimples("É esperado que o raio seja maior ou igual a zero", "Erro na função 'circlePerimeter' de Utils.hurtip: ")
+    }
     return 2 * math.PI() * r
 }
 
 function sphereVolume(r) {
+    if(r < 0) {
+        Exp.excecaoSimples("É esperado que o raio seja maior ou igual a zero", "Erro na função 'sphereVolume' de Utils.hurtip: ")
+    }
     return 4 * math.PI() * p3(r) / 3
 }
 
 function sphereArea(r) {
+    if(r < 0) {
+        Exp.excecaoSimples("É esperado que o raio seja maior ou igual a zero", "Erro na função 'sphereArea' de Utils.hurtip: ")
+    }
     return 4 * math.PI() * r * r
 }
 
 function triangleArea(base, height) {
+    if(base < 0 or height < 0) {
+        Exp.excecaoSimples("É esperado que todas as partes do triângulo sejam maiores ou iguais a zero", "Erro na função 'triangleArea' de Utils.hurtip: ")
+    }
     return base * height / 2
 }
 
@@ -118,6 +134,9 @@ function percent(a, b) {
 }
 
 function percentageChange(old, new) {
+    if(old == 0) {
+        Exp.excecaoSimples("É esperado que 'old' seja diferente de 0", "Erro na função 'percentageChange' de Utils.hurtip: ")
+    }
     return 100 * (new - old) / old
 }
 
@@ -126,79 +145,121 @@ function lerp(a, b, t) {
 }
 
 function normalize(a, min, max) {
+    if(max - min == 0) {
+        Exp.excecaoSimples("É esperado que 'max' e 'min' possuam valores distintos", "Erro na função 'normalize' de Utils.hurtip: ")
+    }
     return (a - min) / (max - min)
 }
 
 function csc(x) {
-	return 1 / math.sin(x)
+    create sin = math.sin(x)
+    if(sin == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'csc' de Utils.hurtip: ")
+    }
+	return 1 / sin
 }
 
 function sec(x) {
-	return 1 / math.cos(x)
+    create cos = math.cos(x)
+    if(cos == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'sec' de Utils.hurtip: ")
+    }
+	return 1 / cos
 }
 
 function cot(x) {
-	return 1 / math.tan(x)
+    create tan = math.tan(x)
+    if(tan == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'cot' de Utils.hurtip: ")
+    }
+	return 1 / tan
 }
 
 function csch(x) {
-	return 1 / math.sinh(x)
+    create sinh = math.sinh(x)
+    if(sinh == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'csch' de Utils.hurtip: ")
+    }
+	return 1 / sinh
 }
 
 function sech(x) {
-	return 1 / math.cosh(x)
+    create cosh = math.cosh(x)
+    if(cosh == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'sech' de Utils.hurtip: ")
+    }
+	return 1 / cosh
 }
 
 function coth(x) {
-	return 1 / math.tanh(x)
+    create tanh = math.tanh(x)
+    if(tanh == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'coth' de Utils.hurtip: ")
+    }
+	return 1 / tanh
 }
 
 
 function acsc(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'acsc' de Utils.hurtip: ")
+    }
 	return math.asin(1 / x)
 }
 
 function asec(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'asec' de Utils.hurtip: ")
+    }
 	return math.acos(1 / x)
 }
 
 function acot(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'acot' de Utils.hurtip: ")
+    }
 	return math.atan(1 / x)
 }
 
 function acsch(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'acsch' de Utils.hurtip: ")
+    }
 	return math.asinh(1 / x)
 }
 
 function asech(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'asech' de Utils.hurtip: ")
+    }
 	return math.acosh(1 / x)
 }
 
 function acoth(x) {
+    if(x == 0) {
+        Exp.excecaoSimples("Divisão por 0 detectada", "Erro na função 'acoth' de Utils.hurtip: ")
+    }
 	return math.atanh(1 / x)
 }
 
 
 function regularPolygonPerimeter(n, r) {
-	if (not isInteger(n) or n < 3) {
-		view("n precisa ser um inteiro maior ou igual a 3")
-		explodir()
+	if (not isInteger(n) or n < 3 or r < 0) {
+        Exp.excecaoSimples("O 'n' precisa ser um inteiro maior ou igual a 3 e o 'r' maior que 0", "Erro na função 'regularPolygonPerimeter' de Utils.hurtip: ")
 	}
     return 2 * n * r * math.sin(math.PI() / n)
 }
 
 function regularPolygonArea(n, r) {
-	if (not isInteger(n) or n < 3) {
-		view("n precisa ser um inteiro maior ou igual a 3")
-		explodir()
+	if (not isInteger(n) or n < 3 or r < 0) {
+        Exp.excecaoSimples("O 'n' precisa ser um inteiro maior ou igual a 3 e o 'r' maior que 0", "Erro na função 'regularPolygonArea' de Utils.hurtip: ")
 	}
     return n * r * r * math.sin(2 * math.PI() / n) / 2
 }
 
 function linearEquation(x1, y1, x2, y2) {
     if (x1 == x2) {
-        view("Os pontos formam uma reta vertical")
-        explodir()
+        Exp.excecaoSimples("Os pontos formam uma reta vertical", "Erro na função 'linearEquation' de Utils.hurtip: ")
     }
 
     create m = (y2 - y1) / (x2 - x1)
@@ -236,11 +297,23 @@ function quadraticDiscriminant(a, b, c) {
 
 function quadraticRoot1(a, b, c) {
     create d = quadraticDiscriminant(a, b, c)
+    if(d < 0) {
+        Exp.excecaoSimples("A discriminante é menor que 0", "Erro na função 'quadraticRoot1' de Utils.hurtip: ")
+    }
+    if(a == 0) {
+        Exp.excecaoSimples("O valor de 'a' é 0", "Erro na função 'quadraticRoot1' de Utils.hurtip: ")
+    }
     return (-b + math.sqrt(d)) / (2 * a)
 }
 
 function quadraticRoot2(a, b, c) {
     create d = quadraticDiscriminant(a, b, c)
+    if(d < 0) {
+        Exp.excecaoSimples("A discriminante é menor que 0", "Erro na função 'quadraticRoot2' de Utils.hurtip: ")
+    }
+    if(a == 0) {
+        Exp.excecaoSimples("O valor de 'a' é 0", "Erro na função 'quadraticRoot2' de Utils.hurtip: ")
+    }
     return (-b - math.sqrt(d)) / (2 * a)
 }
 
@@ -251,8 +324,35 @@ function depressedCubicDiscriminant(p, q) {
 function CubicRoot(p, q) {
 	create Delta = depressedCubicDiscriminant(p, q)
 	if (Delta < 0) {
-		view("O caso tem 3 raízes, porém passa pelo plano complexo")
-		explodir()
+        Exp.excecaoSimples("O caso tem 3 raízes, porém passa pelo plano complexo", "Erro na função 'CubicRoot' de Utils.hurtip: ")
 	}
 	return math.cbrt(- q / 2 + math.sqrt(Delta)) + math.cbrt(- q / 2 - math.sqrt(Delta))
+}
+
+function Entre(Valor, a, b) {
+    if(a > b) {
+        Exp.excecaoSimples("Esperasse que 'a' seja menor ou igual a 'b'", "Erro na função 'Entre' de Utils.hurtip: ")
+    }
+    return a < Valor and Valor < b
+}
+
+function EntreA(Valor, a, b) {
+    if(a > b) {
+        Exp.excecaoSimples("Esperasse que 'a' seja menor ou igual a 'b'", "Erro na função 'EntreA' de Utils.hurtip: ")
+    }
+    return a <= Valor and Valor < b
+}
+
+function EntreB(Valor, a, b) {
+    if(a > b) {
+        Exp.excecaoSimples("Esperasse que 'a' seja menor ou igual a 'b'", "Erro na função 'EntreB' de Utils.hurtip: ")
+    }
+    return a < Valor and Valor <= b
+}
+
+function EntreAB(Valor, a, b) {
+    if(a > b) {
+        Exp.excecaoSimples("Esperasse que 'a' seja menor ou igual a 'b'", "Erro na função 'EntreAB' de Utils.hurtip: ")
+    }
+    return a <= Valor and Valor <= b
 }
