@@ -3,7 +3,7 @@ Várias bibliotecas matemáticas ou para outros fins para a linguagem brasileira
 
 
 ### Obs:
-Eu utilizo esses nomes internamente, vale mudar caso der algum problema:
+Eu utilizo esses nomes internamente, só por curiosidade mesmo:
 | Nome no repositório | Nome real |
 |---|---|
 | ArrayBasics | Array |
