@@ -1,5 +1,5 @@
-load "Arrays.hurtip" as Array
-load "Exception.hurtip" as Exp
+load "../ArrayBasics/ArrayBasics.hurtip" as Array
+load "../Exception/Exception.hurtip" as Exp
 
 function objectCreate(nomes, valores) {
     if (nomes.length != valores.length) {
