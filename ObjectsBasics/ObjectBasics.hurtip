@@ -11,10 +11,12 @@ function objectCreate(nomes, valores) {
     if (Array.someDup(nomes)) {
         Exp.throwError(["Por favor, remova uma das propriedades ou altere o nome dela"], 0, "Há propriedades duplicados")
     }
-    create i = 0
+    create i = 2
     create j = 0
     create Obj = []
-    while(i < 2 * nomes.length) {
+    Obj[0] = "ObjInfo"
+    Obj[1] = "ObjInstance"
+    while(i < 2 * nomes.length + 2) {
         Obj[i] = nomes[j]
         Obj[i + 1] = valores[j]
         i = i + 2
@@ -67,6 +69,9 @@ function mutProp(obj, nome, nomeNovo) {
     if (Array.includes(obj, nomeNovo)) {
         Exp.throwError(["Nome já existente: ", nome], 0, "Já existe algo com esse nome")
     }
+    if(nome == "ObjInfo") {
+        Exp.excecaoSimples("Não é possível alterar essa propriedade")
+    }
     create lugar = posNome(obj, nome)
     if (lugar == -1) {
         Exp.throwError([nome], 0, "Propriedade inexistente: ")
@@ -94,6 +99,9 @@ function addProp(obj, nome, valor) {
 }
 
 function removeProp(obj, nome) {
+    if(nome == "ObjInfo") {
+        Exp.excecaoSimples("Não é possível alterar essa propriedade")
+    }
     create lugar = posNome(obj, nome)
     if (lugar == -1) {
         Exp.throwError([nome], 0, "Propriedade inexistente: ")
@@ -119,7 +127,7 @@ function verificar(a) {
 }
 
 function print(obj) {
-    create i = 0
+    create i = 2
     view("{")
     while (i < obj.length) {
         if (obj[i] == "NotAProp") {i = i + 2}
@@ -140,7 +148,7 @@ function instanceof(obj, obj2) {
 }
 
 function PropExist(obj, prop) {
-    create lugar = posNome(obj, nome)
+    create lugar = posNome(obj, prop)
     if (lugar == -1) {return false}
     return true
 }
@@ -154,3 +162,12 @@ function strincInstanceOf(obj, obj2) {
     }
     return true
 }
+
+function isObj(obj) {
+    if(obj[0] != "ObjInfo" or math.mod(obj.length, 2) != 0) {return false}
+    return true
+}
+
+//create z = ObjC(["real", "imag"], [1, 2])
+
+//print(z)
